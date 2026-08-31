@@ -4,6 +4,12 @@
 
 > **Current canonical release: ZNode v2.84 · `20260829-znode-v284`**
 
+## ▶ Try ZNode — Live Demo
+
+**[Open the ZNode interactive demo →](https://demo.zetako.ai/splash)**
+
+Explore the product directly through a guided public environment, including the ZNode user experience and administration surfaces. The demo is representative of the current product direction and does not contain customer production data.
+
 ZNode is Zetako's self-hosted workspace platform for organizations that want to control their own communications, files, meetings, users, governance and operational infrastructure.
 
 It combines:
