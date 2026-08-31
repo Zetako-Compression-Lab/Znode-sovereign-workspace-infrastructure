@@ -24,8 +24,6 @@ It combines:
 
 ## Run it yourself — or delegate the routine work
 
-The v2.84 direction is simple:
-
 > **An organization should be able to own its infrastructure without needing a specialist to perform every routine administrative task.**
 
 ZNode can connect a governed Agent that assists with everyday work and node administration while the customer keeps control of sensitive decisions.
@@ -42,19 +40,7 @@ See [`docs/AGENT_READY.md`](docs/AGENT_READY.md) for the public Agent Ready mode
 
 This repository is the **public technical evidence layer for ZNode**.
 
-It does **not** publish the proprietary production source code.
-
-Instead, it gives customers, partners, engineers, security teams and investors an inspectable view of:
-
-- the supported architecture;
-- product evolution;
-- deployment and operating models;
-- data/storage boundaries;
-- security and testing evidence;
-- compliance workflows;
-- performance methodology;
-- current release capabilities;
-- the Agent Ready governance model.
+It does **not** publish the proprietary production source code. Instead, it gives customers, partners, engineers, security teams and investors an inspectable view of the supported architecture, product evolution, deployment and operating models, data/storage boundaries, security and testing evidence, compliance workflows, performance methodology and Agent Ready governance model.
 
 The goal is to make ZNode technically understandable without publishing implementation details that would weaken security or proprietary boundaries.
 
@@ -64,21 +50,20 @@ The goal is to make ZNode technically understandable without publishing implemen
 
 # ZNode v2.84
 
-v2.84 is a major operational milestone.
-
-It is **186 commits beyond the v2.80 marker** and expands ZNode from a sovereign collaboration platform with Agent foundations into a system capable of **broad, governed operational delegation**.
+v2.84 is a major operational milestone. It is **186 commits beyond the v2.80 marker** and expands ZNode from a sovereign collaboration platform with Agent foundations into a system capable of **full governed operational coverage across the mapped Agent administration surface**.
 
 ### Release highlights
 
-- **99 governed Agent tools** across collaboration and administrative domains.
+- **103 live governed Agent tools** across collaboration and administrative domains.
+- **0 remaining `catalog_only` mappings** in the governed Admin Agent catalog.
 - **Deny / Ask / Allow** capability policy configured per Agent and per tool.
 - Human confirmations in Agent Center and supported conversation workflows.
 - Visible Agent principals acting through normal ZNode identity and permission rules.
 - Requester-scoped authority to reduce privilege-escalation through a more powerful Agent.
 - Idempotency, quotas, heartbeat/health state and fail-closed connector behavior.
 - Emergency **Pause / Resume / Cancel / Kill all** lifecycle controls.
-- Broader user, access, security, settings, server, storage, audit, communications and compliance Agent operations.
-- New Quick Setup flow to reduce deployment/administration friction.
+- Live user, access, security, settings, server, storage, audit, communications and compliance Agent operations.
+- New Quick Setup flow to reduce deployment and administration friction.
 - Continued Workspace desktop/mobile redesign.
 - Continued Android/iOS PWA integration and lifecycle refinement.
 - Continued Passkey, RTC, messaging, meeting and media hardening.
@@ -89,31 +74,29 @@ See [`docs/RELEASE_V2_84.md`](docs/RELEASE_V2_84.md) for the full public v2.80 �
 
 # Agent Ready — what it means in practice
 
-ZNode's Agent model is designed around a different question from a conventional AI assistant:
+ZNode's Agent model is built around one question:
 
 > **How much operational work can be delegated without giving the Agent ownership of the system?**
 
 The answer is a governed execution layer.
 
-## Real capabilities in v2.84
+The v2.84 live registry currently exposes **103 governed tools**. The mapped Admin Agent catalog is fully promoted: **no `catalog_only` entries remain**.
 
-Depending on the authority granted by the customer, an Agent can assist with areas such as:
+That does **not** mean every Agent automatically receives 103 permissions. Effective authority is determined by the Agent integration scopes, the visible Agent principal role, normal ZNode ACL/application rules, the customer's per-tool policy and, for supported chat-originated actions, the authority of the human requester.
+
+## Real capabilities in v2.84
 
 | Domain | Example operational capability |
 |---|---|
 | Collaboration | Search information, reply in conversations, create calendar events and meetings |
-| Workspace | Search and organize files, create folders and administer selected shared workspace operations |
-| Users & access | Create/manage users, account status, roles and selected access operations |
-| Security | Inspect selected session/security state and perform governed enforcement actions |
-| Settings | Assist with branding, communications, media, meeting and other node configuration |
-| Server | Inspect health, work with jobs/alerts and perform selected backup/maintenance workflows |
-| Audit | Search evidence and manage supported export workflows |
+| Workspace | Search and organize files, create folders, manage shared workspaces and governed deletion workflows |
+| Users & access | Create/manage users, roles, status, invitations, sessions and delegated panel access |
+| Security | Inspect security state, sessions, privileges and enforcement rules; perform governed revocation/IP actions |
+| Settings | Manage branding, themes, email, files, media, meetings, integrations and secret rotation under policy |
+| Server | Inspect runtime/maintenance state, jobs, alerts, backups, backup targets, prune and restore workflows |
+| Audit | Search evidence and manage governed export workflows |
 | Communications | Perform explicitly authorized administrative communications |
-| Compliance | Assist with cases, eDiscovery, evidence workflows and legal holds |
-
-The live v2.84 registry currently contains **99 governed tools**.
-
-That does **not** mean every Agent gets 99 permissions.
+| Compliance | Work with cases, eDiscovery, scope, approvals, evidence packages and legal holds |
 
 ## The customer chooses the authority model
 
@@ -127,18 +110,9 @@ Convenience profiles — **Read only**, **Supervised**, **Full access**, **Deny 
 
 ## Human control remains part of the system
 
-For confirmation-required operations, approval is not a decorative prompt shown after the action.
+For confirmation-required operations, the operation is proposed first, reviewed by a human, then replayed and revalidated before execution.
 
-The operation is proposed first, reviewed by a human, then replayed and revalidated before execution.
-
-Existing controls remain authoritative, including:
-
-- role and account status;
-- conversation membership;
-- workspace ACLs;
-- retention policy;
-- legal holds;
-- compliance separation of duties.
+Existing controls remain authoritative, including role and account status, conversation membership, workspace ACLs, retention policy, legal holds and compliance separation of duties.
 
 A powerful Agent is still a delegated application actor — not a database root account.
 
@@ -161,8 +135,6 @@ For the detailed capability, policy and trust model, see [`docs/AGENT_READY.md`]
 
 ZNode is designed as a **single-node sovereign workspace**.
 
-The supported model is intentionally understandable:
-
 ```text
 Customer-controlled node
         │
@@ -177,8 +149,6 @@ Customer-controlled node
 ```
 
 Core workspace operation does not require an external managed database or a mandatory SaaS collaboration backend.
-
-The architecture is optimized for organizations that want one controlled deployment boundary rather than a horizontally distributed hyperscale SaaS service.
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
@@ -212,15 +182,15 @@ See [`docs/PRODUCT_SURFACES.md`](docs/PRODUCT_SURFACES.md) for additional surfac
 
 ## Messaging and collaboration
 
-ZNode provides direct/group messaging, shared collaboration spaces, attachments, protected media, voice recording, reaction/state synchronization and mobile-oriented conversation workflows.
+Direct/group messaging, shared collaboration spaces, attachments, protected media, voice recording, reaction/state synchronization and mobile-oriented conversation workflows.
 
 ## Workspace
 
-Workspace provides governed file/folder navigation, previews, uploads, sharing, ACL-aware operations and desktop/mobile collaboration workflows.
+Governed file/folder navigation, previews, uploads, sharing, ACL-aware operations and desktop/mobile collaboration workflows.
 
 ## Meetings, calls and calendar
 
-ZNode includes scheduled and recurring meetings, internal collaboration workflows, voice/video communication, z-connect signaling and an SFU-oriented real-time media plane.
+Scheduled and recurring meetings, internal collaboration workflows, voice/video communication, z-connect signaling and an SFU-oriented real-time media plane.
 
 ## Administration and governance
 
@@ -230,25 +200,19 @@ Admin and Operator surfaces cover organizational identity, users, settings, main
 
 The Compliance Center supports scoped evidence workflows including cases, eDiscovery, approval processes, export preparation and legal holds.
 
-ZNode does not claim that installing software automatically makes an organization compliant with a regulation. Compliance depends on configuration, procedures, deployment and legal context.
-
 ## Security and identity
 
-Security features include protected routes, role/permission boundaries, rate limiting, audit events, Passkey/WebAuthn authentication and step-up behavior for sensitive operations.
+Protected routes, role/permission boundaries, rate limiting, audit events, Passkey/WebAuthn authentication and step-up behavior for sensitive operations.
 
 See [`docs/SECURITY_AND_TESTING.md`](docs/SECURITY_AND_TESTING.md).
 
 ## Mobile and PWA
 
-ZNode's PWA strategy aims for increasingly native behavior while preserving web deployment independence.
-
-Current work includes install flows, application shortcuts, Android share-to-ZNode behavior, notification/badge handling, iOS standalone/lifecycle improvements, media capture/upload and protected-media workflows.
+Install flows, application shortcuts, Android share-to-ZNode behavior, notification/badge handling, iOS standalone/lifecycle improvements, media capture/upload and protected-media workflows.
 
 ---
 
 # Operating relationships
-
-ZNode distinguishes the technical product from the operational relationship around it.
 
 ### Client Mode
 
@@ -270,8 +234,6 @@ See [`docs/OPERATING_MODES.md`](docs/OPERATING_MODES.md).
 
 # Release facts and measured evidence
 
-Zetako deliberately distinguishes release facts from engineering measurements.
-
 ## v2.84 release facts
 
 | Item | Current release evidence |
@@ -279,13 +241,14 @@ Zetako deliberately distinguishes release facts from engineering measurements.
 | Canonical release | **v2.84** |
 | Canonical build | **`20260829-znode-v284`** |
 | Commits beyond v2.80 marker | **186** |
-| Governed live Agent tools | **99** |
+| Governed live Agent tools | **103** |
+| Remaining Admin `catalog_only` mappings | **0** |
 | Agent policy model | **Deny / Ask / Allow** |
 | Agent emergency controls | **Pause / Resume / Cancel / Kill all** |
 
 ## Last published measured engineering baseline
 
-These figures are intentionally retained as the most recent validated public measurement snapshot rather than being cosmetically relabeled as v2.84 measurements:
+These figures remain the most recent validated public measurement snapshot rather than being cosmetically relabeled as v2.84 measurements:
 
 | Metric | Published evidence |
 |---|---:|
@@ -298,35 +261,20 @@ These figures are intentionally retained as the most recent validated public mea
 | Compliance export data types | **9 scoped data types** |
 | Compliance case states | **6** |
 | Supported production meeting profile | **10 participants per room** |
-| z-connect HTTP rate-limit default | **60 req/s** |
-| z-connect WebSocket rate-limit default | **120 messages/s** |
 
-A measurement snapshot is not automatically a capacity guarantee. See [`docs/METRICS_AND_BENCHMARKS.md`](docs/METRICS_AND_BENCHMARKS.md) for the evidence policy.
+A measurement snapshot is not automatically a capacity guarantee. See [`docs/METRICS_AND_BENCHMARKS.md`](docs/METRICS_AND_BENCHMARKS.md).
 
 ---
 
 # Evidence map
 
-```text
-/
-├── README.md
-└── docs/
-    ├── RELEASE_V2_84.md          Current public release evolution
-    ├── AGENT_READY.md            Agent capability + governance model
-    ├── RELEASE_V2_80.md          Historical release evolution
-    ├── PRODUCT_SURFACES.md       Representative UI evidence
-    ├── PRODUCT_EVOLUTION.md      Product history and milestones
-    ├── ARCHITECTURE.md           Supported architecture boundary
-    ├── REFERENCE_DEPLOYMENT.md   Reference deployment profile
-    ├── DATA_AND_STORAGE_MODEL.md Storage and persistence model
-    ├── ZNODE_OPERATING_MODEL.md  Operational responsibility model
-    ├── DEPLOYMENT.md             Deployment evidence
-    ├── OPERATING_MODES.md        Client / Pilot / Support relationships
-    ├── COMPLIANCE_CENTER.md      Governance and compliance workflows
-    ├── SECURITY_AND_TESTING.md   Security and validation evidence
-    ├── LIVE_LATENCY_BASELINE.md  Published latency evidence
-    └── METRICS_AND_BENCHMARKS.md Evidence and benchmark methodology
-```
+- [`docs/RELEASE_V2_84.md`](docs/RELEASE_V2_84.md) — current public release evolution
+- [`docs/AGENT_READY.md`](docs/AGENT_READY.md) — Agent capability and governance model
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — supported architecture boundary
+- [`docs/OPERATING_MODES.md`](docs/OPERATING_MODES.md) — Client / Pilot / Support relationships
+- [`docs/SECURITY_AND_TESTING.md`](docs/SECURITY_AND_TESTING.md) — security and validation evidence
+- [`docs/COMPLIANCE_CENTER.md`](docs/COMPLIANCE_CENTER.md) — governance and compliance workflows
+- [`docs/METRICS_AND_BENCHMARKS.md`](docs/METRICS_AND_BENCHMARKS.md) — evidence and benchmark methodology
 
 ---
 
@@ -334,34 +282,15 @@ A measurement snapshot is not automatically a capacity guarantee. See [`docs/MET
 
 This repository is intentionally not a source mirror of the proprietary ZNode production repository.
 
-### Public here
+Public material covers architecture boundaries, operating models, product/release evolution, non-sensitive capability descriptions, measurement methodology, security/testing posture and Agent governance concepts.
 
-- architecture boundaries;
-- operating models;
-- product/release evolution;
-- non-sensitive capability descriptions;
-- measurement methodology and published evidence;
-- security/testing posture;
-- Agent governance concepts;
-- customer-relevant technical documentation.
-
-### Kept private
-
-- proprietary production source code;
-- credentials, keys and tokens;
-- internal schemas where publication is unnecessary for evaluation;
-- exploit-relevant security details;
-- customer-specific infrastructure/configuration;
-- private provider/Agent connector configuration;
-- sensitive operational implementation details.
+Private material includes proprietary production source code, credentials, keys, tokens, exploit-relevant security details, customer-specific configuration and sensitive operational implementation details.
 
 The purpose is **verifiability without unnecessary exposure**.
 
 ---
 
 # The ZNode proposition
-
-ZNode combines three ideas that are usually separated:
 
 ```text
 Private collaboration
@@ -371,7 +300,7 @@ Customer-controlled infrastructure
 Governed operational automation
 ```
 
-The result is a workspace that can be owned by the organization, operated under its own policies, and increasingly assisted by Agents without transferring ultimate authority away from the customer.
+The result is a workspace that can be owned by the organization, operated under its own policies, and assisted by Agents without transferring ultimate authority away from the customer.
 
 > **Own the node. Control the data. Delegate the routine work.**
 
