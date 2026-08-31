@@ -2,7 +2,9 @@
 
 ZNode did not begin as a public open-source project. The production code remains proprietary. This page reconstructs the product evolution from the private development history and publishes only high-level, non-sensitive engineering milestones.
 
-The purpose of this page is not to expose implementation detail. It is to show how the product evolved from a self-hosted communication node into a broader sovereign workspace and operational infrastructure platform.
+The objective is to show how ZNode evolved from a self-hosted communication node into a broader **sovereign workspace and operational infrastructure platform**.
+
+**Current canonical release:** ZNode v2.84 · `20260829-znode-v284`
 
 ---
 
@@ -23,119 +25,125 @@ SFU-based real-time communication
         ↓
 policy + audit + compliance governance
         ↓
-agent-ready controlled execution
+Agent Ready identity + scoped execution
         ↓
-maintenance + pilot operations
+human confirmation + action ledger
         ↓
-client / pilot release packaging
+99 governed Agent capabilities
         ↓
-sovereign workspace infrastructure
+customer-controlled delegated operations
+        ↓
+sovereign workspace infrastructure v2.84
 ```
+
+The direction has been consistent: **more capability without moving the control boundary away from the organization operating the node.**
 
 ---
 
 ## Foundation — self-hosted local-first node
 
-The first engineering baseline already described ZNode as a **self-hosted, local-first node runtime** for organizations that wanted private messaging, file exchange and operator-controlled deployment without relying on an external chat transport.
+The first engineering baseline already described ZNode as a self-hosted, local-first node runtime for organizations that wanted private messaging, file exchange and operator-controlled deployment without depending on an external collaboration transport.
 
-The initial product foundation included or documented:
+The early foundation included:
 
 - local authentication and protected routes;
-- role-based administrator, operator and member surfaces;
-- direct messaging with local SQLite persistence;
+- administrator, operator and member roles;
+- direct messaging with local transactional persistence;
 - a structured Document Workspace;
 - file transfer and server-side storage;
-- a CLI-managed runtime lifecycle;
-- shared installer foundations;
-- Linux and Windows single-host deployment baselines;
-- local reverse-proxy / HTTPS deployment patterns;
+- managed runtime lifecycle;
+- Linux and Windows deployment foundations;
+- reverse-proxy / HTTPS deployment patterns;
 - backup and recovery tooling;
-- early voice-call integration work.
+- early voice-call integration.
 
-An important architectural decision was already visible at this stage: messaging had moved away from an external Matrix/Synapse transport and into the ZNode runtime itself.
-
-This foundation is therefore better understood as the beginning of the current product architecture, not as a minimal prototype.
+The important architectural choice was already visible: the organization would operate the collaboration state inside its own ZNode boundary.
 
 ---
 
-## Deployment and cryptographic hardening
+## Collaboration becomes a platform
 
-The product then expanded deployment tooling, safer development/runtime onboarding and clearer host boundaries.
+ZNode then expanded from direct communication into broader organizational collaboration.
 
-An AEAD payload-encryption path was also introduced as part of the broader security evolution.
-
-The important product lesson from this stage is that deployment and cryptographic boundaries were treated as architecture concerns rather than late-stage add-ons.
-
----
-
-## Runtime stabilization and productization
-
-ZNode evolved toward a more stable application runtime with dedicated work around RTC flows, session restoration, debugging, packaging and operator behavior.
-
-Representative improvements included:
-
-- group-chat MVP and call presence;
-- theme and visual-configuration systems;
-- operator theme preferences;
-- session restoration and debugging tools;
-- continued runtime and deployment hardening.
-
-This marked the transition from a collection of communication capabilities toward a more unified application platform.
-
----
-
-## Group collaboration becomes a core workflow
-
-Group collaboration evolved from an initial group-chat implementation into a more complete organizational workflow.
-
-Representative milestones include:
+Milestones included:
 
 - group chat and presence;
-- group creation integrated directly into messaging;
-- operator-side group management;
-- mentions;
-- media-permission warm-up;
-- group avatars;
-- group call invitation and join behavior;
-- theme-aware group communication surfaces.
+- group creation and administration;
+- mentions and media workflows;
+- group avatars and branded presentation;
+- call invitation and join flows;
+- richer user/operator navigation;
+- theme and organizational branding systems.
 
-The product was no longer just a direct-message system. It was becoming an organizational communication workspace.
-
----
-
-## Branding and controlled organization themes
-
-The theme system expanded from user preference into organization-level branding and policy-controlled presentation.
-
-Engineering milestones included:
-
-- multiple visual palettes;
-- operator theme preferences;
-- premium branded themes;
-- company-specific themes;
-- managed-theme behavior across operator surfaces;
-- branded outbound communications;
-- alignment between ZNode themes and organization branding.
-
-This matters commercially because a self-hosted workspace can become part of the customer's own digital environment rather than looking like a generic third-party SaaS portal.
+This is where ZNode stopped behaving like a private messenger and started behaving like an organizational workspace.
 
 ---
 
-## Compliance Center and governance layer
+## Workspace evolves from storage toward collaboration
 
-A major product milestone was the introduction of the **Admin Compliance Center**.
+Workspace progressively moved beyond basic file storage.
 
-From this point, ZNode increasingly treats administration as governance rather than simple configuration.
+Engineering milestones include:
 
-The broader direction includes:
+- browser-style file/folder navigation;
+- list and grid presentation;
+- previews and thumbnails;
+- desktop drag-and-drop upload;
+- read-only preview flows;
+- folder and workspace sharing;
+- controlled ACL behavior;
+- move/permission hardening;
+- desktop and mobile interaction redesign;
+- property and shared-file presentation;
+- continued upload and optimistic-UI improvements.
 
-- policy visibility;
-- retention-policy enforcement;
-- audit evidence;
-- security-policy controls;
-- administrative access controls;
-- compliance state presentation;
-- background policy and alert workers.
+The product direction is a governed organizational workspace rather than a generic storage bucket.
+
+---
+
+## Meetings and real-time communication mature
+
+Real-time communication evolved from early call integration into a more structured RTC architecture.
+
+Milestones include:
+
+- scheduled and recurring meetings;
+- Calendar integration;
+- guided meeting creation;
+- screen sharing;
+- mobile scheduling;
+- persistent meeting/call state;
+- SFU-based group communication;
+- explicit participant/media handling;
+- quality diagnostics and degradation alerts;
+- continued browser interoperability and reconnect work.
+
+The application plane continues to own identity, authorization and meeting state while dedicated z-connect/SFU components handle real-time communication behavior.
+
+---
+
+## Media processing becomes an operational subsystem
+
+Media handling was progressively separated into bounded execution paths rather than remaining incidental request processing.
+
+Milestones include:
+
+- media inspection and execution planning;
+- FFmpeg-backed processing where required;
+- managed media workers;
+- persistent job state;
+- progress and cancellation handling;
+- adaptive execution budgets;
+- protected-media handling;
+- mobile capture/upload refinements.
+
+The architectural principle is to keep expensive media work **bounded, observable and recoverable**.
+
+---
+
+## Governance becomes a first-class product layer
+
+The introduction and continued expansion of the **Compliance Center**, audit tooling, retention and policy systems moved ZNode administration beyond simple configuration.
 
 The public governance model is:
 
@@ -143,167 +151,181 @@ The public governance model is:
 Policy → Enforcement → Evidence → Review
 ```
 
-ZNode does not claim that software alone makes an organization compliant. The objective is to provide technical controls and evidence that can support an organization's compliance and governance program.
+The broader direction includes:
+
+- policy visibility and enforcement;
+- retention controls;
+- audit evidence;
+- security policy;
+- administrative access controls;
+- compliance cases;
+- eDiscovery;
+- evidence/export workflows;
+- legal holds;
+- operational policy and alert workers.
+
+ZNode does not claim that software alone makes an organization compliant. The objective is to provide technical controls and evidence that can support the organization's own governance program.
 
 See [`COMPLIANCE_CENTER.md`](COMPLIANCE_CENTER.md).
 
 ---
 
-## Agent-ready infrastructure
+## Agent Ready begins with identity and audit
 
-ZNode introduced an **agent-ready execution model** built around explicit control boundaries.
+Agent Ready was not introduced as a broad administrator permission.
 
-Publicly describable milestones include:
+The first layers deliberately established control before power:
 
-- a scoped internal tool registry;
-- controlled agent execution interfaces;
-- action logging / ledgering;
-- visible agent principals;
-- confirmation queues for actions requiring approval;
-- classification of agent API routes and permissions.
+- scoped Agent integrations;
+- a controlled tool registry;
+- an execution gateway;
+- an Agent Action Ledger;
+- visible Agent principals;
+- confirmation infrastructure;
+- explicit Agent permissions and roles.
 
-The design principle is important:
+The design principle was established early:
 
-> An agent should be a visible, scoped and auditable actor inside ZNode — not an invisible bypass around normal access controls.
-
-This creates a foundation for future AI-assisted workflows while keeping governance inside the node.
-
----
-
-## SFU-based group communication matures
-
-Real-time communication evolved from early call integration into a more structured RTC architecture.
-
-Engineering work included:
-
-- centralized RTC session presentation;
-- persistent in-app call / meeting state;
-- SFU-based group communication;
-- explicit remote-track handling;
-- stabilization of group-call audio;
-- participant-aware media routing;
-- quality diagnostics and recovery behavior.
-
-This is the basis for the SFU performance and capacity reports that will be published separately in this repository.
+> **An Agent should be a visible, scoped and auditable actor inside ZNode — not an invisible bypass around normal access controls.**
 
 ---
 
-## Media processing becomes an operational subsystem
+## Agent Ready moves from read access to operational work
 
-Media handling was progressively separated into dedicated execution paths instead of remaining incidental request processing.
+The next evolution added narrow write capabilities through the same governed execution path.
 
-Milestones include:
+This included operations such as:
 
-- media execution planning;
-- FFmpeg execution paths;
-- leased media workers;
-- leased scheduling;
-- progress and cancellation handling;
-- adaptive execution budgets;
-- explicit worker limits;
-- dedicated regression tests.
+- sending a message as the visible delegated Agent identity;
+- creating internal calendar events;
+- creating basic internal meeting rooms;
+- creating workspace folders.
 
-The architectural direction is to keep expensive media work **bounded, observable and recoverable**.
+The important architectural choice was not the individual tools. It was that write capabilities reused the existing ZNode services, roles and ACL rules rather than creating an Agent-only shortcut around them.
 
 ---
 
-## Maintenance becomes a product capability
+## Human confirmation becomes part of Agent execution
 
-A dedicated **Admin Maintenance Control Center** was introduced and expanded.
+As Agent authority expanded, ZNode added a durable confirmation model.
 
-Engineering work added:
+Sensitive operations can be proposed first, reviewed by a human, and executed only after an approved request is replayed and revalidated.
 
-- service-health signals;
-- managed-service controls;
-- permission-aware maintenance operations;
-- job recovery;
-- backup-state warnings;
-- diagnostic behavior;
-- operational action hierarchy.
+Supported conversation-originated actions can present confirmation directly in the relevant ZNode chat while Agent Center remains an administrative control surface.
 
-This is an important evolution in the ZNode model: a sovereign node must not only run independently; it must also expose enough operational state to be understood and maintained safely.
+This makes human authorization part of the actual execution state machine rather than a UI convention.
 
 ---
 
-## Pilot operations and remote maintenance model
+## v2.84 — Agent Ready becomes delegated operations
 
-Pilot deployment work introduced a separate operational model for evaluation environments.
+v2.84 represents the largest Agent Ready expansion so far.
 
-Representative milestones include:
+The live registry now exposes **99 governed Agent tools** across collaboration and administrative domains.
 
-- pilot remote-maintenance tooling;
-- pilot enrollment;
-- command-agent recovery;
-- runtime scheduling and enrollment hardening;
-- non-blocking pilot bootstrap;
-- pilot telemetry administration;
-- certificate-expiry telemetry.
+Depending on customer-selected scopes and policy, operational coverage can include:
 
-These capabilities form part of the engineering basis for the public distinction between:
+- collaboration and messaging;
+- calendar and meetings;
+- workspace and storage;
+- users and access;
+- security operations;
+- settings and branding;
+- server health, jobs, alerts and backups;
+- audit workflows;
+- administrative communications;
+- compliance, eDiscovery and legal holds.
 
-- **Client Mode**;
-- **Pilot Mode**;
-- **Integrated Support Mode**.
+The customer controls each live capability through **Deny / Ask / Allow** policy.
 
-See [`OPERATING_MODES.md`](OPERATING_MODES.md).
+The meaning of Agent Ready therefore changes materially:
 
----
+```text
+Before:
+Agent can inspect selected ZNode information
 
-## Workspace evolves from storage toward collaboration
+Now:
+Agent can perform broad operational work
+        +
+ZNode determines authority
+        +
+human confirmation remains available
+        +
+every execution remains attributable
+```
 
-The Workspace continued moving beyond basic file storage.
-
-Engineering milestones include:
-
-- file previews;
-- browser-style workspace navigation;
-- desktop drag-and-drop upload;
-- list and grid views;
-- read-only preview flows;
-- folder sharing;
-- internal workspace sharing;
-- stronger move and permission coverage;
-- continued desktop and mobile interaction refinement.
-
-The direction is toward a controlled organizational workspace rather than a simple storage bucket.
+See [`AGENT_READY.md`](AGENT_READY.md).
 
 ---
 
-## Meetings become a structured workflow
+## Agent runtime safety matures with capability
 
-Meetings evolved from basic RTC behavior into a dedicated product workflow.
+v2.84 also adds the operational controls required for a more capable Agent layer:
 
-Milestones include:
+- idempotency protection for write actions;
+- request limits and per-tool quotas;
+- supervised connector heartbeat;
+- online / degraded / offline state;
+- fail-closed behavior;
+- global Agent runtime disable/restore;
+- per-Agent pause/resume;
+- cooperative cancellation;
+- node-wide kill-all emergency control;
+- browser regression coverage for lifecycle behavior.
 
-- guided meeting creation;
-- scheduled meetings;
-- recurring meeting support;
-- calendar integration;
-- responsive meeting/calendar panels;
-- screen sharing;
-- mobile meeting scheduling;
-- administrator-controlled media-quality settings;
-- quality-degradation detection and alerts.
+The progression is deliberate: broader automation is accompanied by broader control.
 
-Future public reports will connect these product capabilities to measurable SFU and latency evidence.
+---
+
+## Quick Setup reduces the administration barrier
+
+The v2.84 line also introduces a clearer first-run setup path around identity, security, optional email, communication/backup context, defaults and review.
+
+This matters to the wider product thesis.
+
+A sovereign node becomes more useful when the organization can deploy and operate it without depending on a permanent specialist for every configuration decision.
+
+Quick Setup reduces initial friction; Agent Ready reduces ongoing operational friction.
+
+---
+
+## Mobile/PWA becomes increasingly native
+
+ZNode continues to invest in installed-PWA behavior rather than treating mobile as a smaller desktop layout.
+
+The evolution includes:
+
+- install-state handling and update flows;
+- Android share-to-ZNode integration;
+- application shortcuts and badges;
+- stronger push/notification behavior;
+- iOS standalone and viewport handling;
+- call and microphone resilience;
+- media capture/upload improvements;
+- protected local media caching;
+- viewer/download improvements.
+
+The goal remains a sovereign application that behaves increasingly like an installed workspace while retaining web-based deployment independence.
 
 ---
 
 ## Security hardening continues across the stack
 
-Security is not represented as a single completed milestone.
+Security is not represented as one completed milestone.
 
-The development history contains repeated hardening work, including:
+The development history contains repeated hardening work around:
 
-- security-plan implementation and follow-up fixes;
-- authentication and route-protection regression coverage;
-- SFU-sidecar audit remediation;
-- workspace permission hardening;
-- rate-limit separation for authenticated real-time traffic;
-- deployment-boundary testing;
-- continued security regression testing.
-
-The public repository will publish methodology and aggregate validation evidence while avoiding exploit-enabling implementation detail.
+- authentication and route protection;
+- Passkeys/WebAuthn;
+- step-up authentication;
+- workspace permissions;
+- real-time communication boundaries;
+- rate limits;
+- deployment boundaries;
+- Agent scopes and confirmation;
+- requester-scoped Agent authority;
+- emergency Agent lifecycle controls;
+- browser and regression testing.
 
 See [`SECURITY_AND_TESTING.md`](SECURITY_AND_TESTING.md).
 
@@ -311,29 +333,31 @@ See [`SECURITY_AND_TESTING.md`](SECURITY_AND_TESTING.md).
 
 ## Separate Client and Pilot release engineering
 
-The product evolved toward distinct **client packaging** and **pilot packaging** paths.
+The product also evolved toward explicit Client and Pilot distribution paths.
 
-The release engineering includes dedicated workflows, bootstrap/install paths and sanitization boundaries intended to distinguish customer-controlled deployments from pilot-specific operational tooling.
-
-The important evolution is the emergence of explicit deployment profiles:
+The important distinction is operational rather than cosmetic:
 
 ### Client deployment
 
-Production-oriented, customer-controlled node package.
+Production-oriented, customer-controlled node distribution where Pilot/Support-specific control-plane capability is not assumed.
 
 ### Pilot deployment
 
-Evaluation-oriented package with explicitly scoped pilot operations and telemetry.
+Evaluation-oriented distribution that can include explicitly agreed Pilot operations, diagnostics or support capability.
 
-### Integrated support
+### Integrated Support
 
-A controlled support relationship whose permissions depend on configuration and agreement rather than an assumption of permanent vendor access.
+A controlled support relationship whose authority depends on configuration and agreement rather than an assumption of permanent vendor access.
+
+Agent Ready can operate inside the customer's chosen deployment relationship. An organization can therefore choose ZNode without choosing permanent Zetako administration.
+
+See [`OPERATING_MODES.md`](OPERATING_MODES.md).
 
 ---
 
-## From communication product to sovereign infrastructure
+## From communication product to delegated sovereign infrastructure
 
-The development history shows a consistent broadening of the product boundary:
+The current evolution can be summarized as:
 
 ```text
 private communications
@@ -346,16 +370,18 @@ workspace
         ↓
 governance
         ↓
-agent control
+Agent identity + control
         ↓
-operations
+delegated operations
         ↓
-release engineering
+sovereign infrastructure
 ```
 
-The current ZNode direction can therefore be summarized as:
+The v2.84 ZNode proposition is therefore:
 
-> **Sovereign workspace infrastructure that combines communication, collaboration, governance and operational control inside a deployable customer-controlled node.**
+> **A customer-controlled workspace that can increasingly operate itself under customer-defined authority.**
+
+The customer owns the node and data boundary. Humans keep the important decisions. Agents can take on more of the routine operational burden.
 
 ---
 
@@ -363,6 +389,6 @@ The current ZNode direction can therefore be summarized as:
 
 Zetako's public GitHub presence is recent. ZNode's engineering history is not.
 
-This public repository is intended to expose selected **evidence of product maturity and evolution** while the proprietary implementation remains private.
+This repository publishes selected evidence of maturity and evolution while the proprietary implementation, sensitive security detail and customer-specific configuration remain private.
 
-Future revisions of this page will add validated release milestones, test-suite growth, deployment-time evolution, performance improvements and pilot measurements as those figures are prepared for publication.
+For current release evidence, see [`RELEASE_V2_84.md`](RELEASE_V2_84.md).
