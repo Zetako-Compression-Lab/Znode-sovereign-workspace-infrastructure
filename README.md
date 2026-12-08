@@ -1,26 +1,14 @@
 # ZNode
 
-**Sovereign workspace infrastructure with governed AI operations.**
+ZNode is a self-hosted workspace for messaging, files, meetings and organizational administration. It supports governed AI agents operating through customer-defined permissions and approvals.
 
-> **Current canonical release: ZNode v2.84 · `20260829-znode-v284`**
+## Release, demo and earlier baseline
 
-## ▶ Try ZNode — v2.83 public demo
-
-**[Open the ZNode interactive demo →](https://demo.zetako.ai/splash)**
-
-The guided v2.83 demo covers the ZNode user experience and administration surfaces with sample data. For the latest documented release and its Agent Ready capabilities, see the [v2.84 release notes](docs/RELEASE_V2_84.md).
-
-ZNode is Zetako's self-hosted workspace platform for organizations that want to control their own communications, files, meetings, users, governance and operational infrastructure.
-
-It combines:
-
-- private messaging and group collaboration;
-- workspace files and controlled sharing;
-- meetings, voice/video and calendar workflows;
-- administration, policy and audit;
-- compliance-oriented governance;
-- Passkeys and modern PWA/mobile integration;
-- **Agent Ready operations with customer-controlled authority.**
+| Reference | What to expect |
+| --- | --- |
+| **v2.84 · Latest documented release** | Build dated 29 August 2026. 103 live governed Agent tools, policy controls and emergency actions. [Release notes](docs/RELEASE_V2_84.md) · [Agent Ready guide](docs/AGENT_READY.md) |
+| **v2.83 · Public demo** | Guided workspace and administration views with sample data. [Open the demo](https://demo.zetako.ai/splash) |
+| **v2.80 · Earlier engineering baseline** | 1,613 tests collected by pytest, plus the published code and route counts. [Release notes and measurements](docs/RELEASE_V2_80.md) |
 
 ## Run it yourself — or delegate the routine work
 
@@ -38,19 +26,15 @@ See [`docs/AGENT_READY.md`](docs/AGENT_READY.md) for the public Agent Ready mode
 
 ## What this repository is
 
-This repository is the **public technical evidence layer for ZNode**.
-
-It does **not** publish the proprietary production source code. Instead, it gives customers, partners, engineers, security teams and investors an inspectable view of the supported architecture, product evolution, deployment and operating models, data/storage boundaries, security and testing evidence, compliance workflows, performance methodology and Agent Ready governance model.
-
-The goal is to make ZNode technically understandable without publishing implementation details that would weaken security or proprietary boundaries.
+This repository documents ZNode's public architecture, operations, security and testing evidence. The [evidence map](#evidence-map) links the technical references.
 
 **Zetako S.à r.l. · Luxembourg · [zetako.ai](https://zetako.ai/) · contact@zetako.ai**
 
 ---
 
-# ZNode v2.84
+## ZNode v2.84
 
-v2.84 is a major operational milestone. It is **186 commits beyond the v2.80 marker** and expands ZNode from a sovereign collaboration platform with Agent foundations into a system capable of **full governed operational coverage across the mapped Agent administration surface**.
+v2.84 is **186 commits beyond the v2.80 marker**. It enables governed execution across the mapped Agent administration surface.
 
 ### Release highlights
 
@@ -72,7 +56,7 @@ See [`docs/RELEASE_V2_84.md`](docs/RELEASE_V2_84.md) for the full public v2.80 �
 
 ---
 
-# Agent Ready — what it means in practice
+## Agent Ready — what it means in practice
 
 ZNode's Agent model is built around one question:
 
@@ -84,7 +68,7 @@ The v2.84 live registry currently exposes **103 governed tools**. The mapped Adm
 
 That does **not** mean every Agent automatically receives 103 permissions. Effective authority is determined by the Agent integration scopes, the visible Agent principal role, normal ZNode ACL/application rules, the customer's per-tool policy and, for supported chat-originated actions, the authority of the human requester.
 
-## Real capabilities in v2.84
+### Real capabilities in v2.84
 
 | Domain | Example operational capability |
 |---|---|
@@ -98,7 +82,7 @@ That does **not** mean every Agent automatically receives 103 permissions. Effec
 | Communications | Perform explicitly authorized administrative communications |
 | Compliance | Work with cases, eDiscovery, scope, approvals, evidence packages and legal holds |
 
-## The customer chooses the authority model
+### The customer chooses the authority model
 
 Each capability can be configured independently:
 
@@ -108,7 +92,7 @@ Each capability can be configured independently:
 
 Convenience profiles — **Read only**, **Supervised**, **Full access**, **Deny all** — make setup easier, while individual capabilities remain adjustable.
 
-## Human control remains part of the system
+### Human control remains part of the system
 
 For confirmation-required operations, the operation is proposed first, reviewed by a human, then replayed and revalidated before execution.
 
@@ -116,7 +100,7 @@ Existing controls remain authoritative, including role and account status, conve
 
 A powerful Agent is still a delegated application actor — not a database root account.
 
-## Emergency control
+### Emergency control
 
 v2.84 adds operational lifecycle controls for Agent activity:
 
@@ -131,7 +115,7 @@ For the detailed capability, policy and trust model, see [`docs/AGENT_READY.md`]
 
 ---
 
-# Sovereignty first
+## Sovereignty first
 
 ZNode is designed as a **single-node sovereign workspace**.
 
@@ -154,7 +138,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ---
 
-# Product surfaces
+## Product surfaces
 
 > Representative development environment. Screenshots do not contain customer production data.
 
@@ -178,41 +162,41 @@ See [`docs/PRODUCT_SURFACES.md`](docs/PRODUCT_SURFACES.md) for additional surfac
 
 ---
 
-# Core product areas
+## Core product areas
 
-## Messaging and collaboration
+### Messaging and collaboration
 
 Direct/group messaging, shared collaboration spaces, attachments, protected media, voice recording, reaction/state synchronization and mobile-oriented conversation workflows.
 
-## Workspace
+### Workspace
 
 Governed file/folder navigation, previews, uploads, sharing, ACL-aware operations and desktop/mobile collaboration workflows.
 
-## Meetings, calls and calendar
+### Meetings, calls and calendar
 
 Scheduled and recurring meetings, internal collaboration workflows, voice/video communication, z-connect signaling and an SFU-oriented real-time media plane.
 
-## Administration and governance
+### Administration and governance
 
 Admin and Operator surfaces cover organizational identity, users, settings, maintenance, security, policy, diagnostics, audit and operational control.
 
-## Compliance
+### Compliance
 
 The Compliance Center supports scoped evidence workflows including cases, eDiscovery, approval processes, export preparation and legal holds.
 
-## Security and identity
+### Security and identity
 
 Protected routes, role/permission boundaries, rate limiting, audit events, Passkey/WebAuthn authentication and step-up behavior for sensitive operations.
 
 See [`docs/SECURITY_AND_TESTING.md`](docs/SECURITY_AND_TESTING.md).
 
-## Mobile and PWA
+### Mobile and PWA
 
 Install flows, application shortcuts, Android share-to-ZNode behavior, notification/badge handling, iOS standalone/lifecycle improvements, media capture/upload and protected-media workflows.
 
 ---
 
-# Operating relationships
+## Operating relationships
 
 ### Client Mode
 
@@ -232,9 +216,9 @@ See [`docs/OPERATING_MODES.md`](docs/OPERATING_MODES.md).
 
 ---
 
-# Release facts and measured evidence
+## Release facts and measured evidence
 
-## v2.84 release facts
+### v2.84 release facts
 
 | Item | Current release evidence |
 |---|---:|
@@ -246,7 +230,7 @@ See [`docs/OPERATING_MODES.md`](docs/OPERATING_MODES.md).
 | Agent policy model | **Deny / Ask / Allow** |
 | Agent emergency controls | **Pause / Resume / Cancel / Kill all** |
 
-## Published v2.80 engineering baseline
+### Published v2.80 engineering baseline
 
 These measurements were published with [v2.80](docs/RELEASE_V2_80.md).
 
@@ -266,7 +250,7 @@ A measurement snapshot is not automatically a capacity guarantee. See [`docs/MET
 
 ---
 
-# Evidence map
+## Evidence map
 
 - [`docs/RELEASE_V2_84.md`](docs/RELEASE_V2_84.md) — current public release evolution
 - [`docs/AGENT_READY.md`](docs/AGENT_READY.md) — Agent capability and governance model
@@ -278,7 +262,7 @@ A measurement snapshot is not automatically a capacity guarantee. See [`docs/MET
 
 ---
 
-# Public vs private
+## Public vs private
 
 This repository is intentionally not a source mirror of the proprietary ZNode production repository.
 
@@ -290,7 +274,7 @@ The purpose is **verifiability without unnecessary exposure**.
 
 ---
 
-# The ZNode proposition
+## The ZNode proposition
 
 ```text
 Private collaboration
