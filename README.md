@@ -4,11 +4,11 @@
 
 > **Current canonical release: ZNode v2.84 · `20260829-znode-v284`**
 
-## ▶ Try ZNode — Live Demo
+## ▶ Try ZNode — v2.83 public demo
 
 **[Open the ZNode interactive demo →](https://demo.zetako.ai/splash)**
 
-Explore the product directly through a guided public environment, including the ZNode user experience and administration surfaces. The demo is representative of the current product direction and does not contain customer production data.
+The guided v2.83 demo covers the ZNode user experience and administration surfaces with sample data. For the latest documented release and its Agent Ready capabilities, see the [v2.84 release notes](docs/RELEASE_V2_84.md).
 
 ZNode is Zetako's self-hosted workspace platform for organizations that want to control their own communications, files, meetings, users, governance and operational infrastructure.
 
@@ -246,14 +246,14 @@ See [`docs/OPERATING_MODES.md`](docs/OPERATING_MODES.md).
 | Agent policy model | **Deny / Ask / Allow** |
 | Agent emergency controls | **Pause / Resume / Cancel / Kill all** |
 
-## Last published measured engineering baseline
+## Published v2.80 engineering baseline
 
-These figures remain the most recent validated public measurement snapshot rather than being cosmetically relabeled as v2.84 measurements:
+These measurements were published with [v2.80](docs/RELEASE_V2_80.md).
 
 | Metric | Published evidence |
 |---|---:|
 | Active product code | **285,103 active lines** across **671 files** |
-| Automated test suite | **1,613 tests** |
+| Automated tests collected by pytest | **1,613** |
 | Test files | **134** |
 | HTTP route surface | **327 routes** |
 | WebSocket route surface | **2 routes** |
